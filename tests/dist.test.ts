@@ -78,6 +78,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         `${entry.name}.umd.js`,
         entry.globalName,
       )
+
       expect(value).toBeDefined()
     },
   )
@@ -93,6 +94,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         readUmd(`${entry.name}.d.ts`),
         readUmd(`${entry.name}.umd.d.ts`),
       ])
+
       expect(value).toBeInstanceOf(Array)
       expect(value.some(language => language.name === entry.id)).toBe(true)
       expect(esmTypes).toContain('LanguageRegistration[]')
@@ -111,6 +113,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         readUmd(`${entry.name}.d.ts`),
         readUmd(`${entry.name}.umd.d.ts`),
       ])
+
       expect(value).toMatchObject({ name: entry.id })
       expect(esmTypes).toContain('ThemeRegistration')
       expect(umdTypes).toContain(`const ${entry.globalName}:`)
@@ -125,6 +128,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         lang: 'js',
         theme: 'github-light',
       })
+
       expect(html).toMatch(/^<pre/u)
     },
   )
@@ -157,7 +161,9 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
       lang: 'css',
       theme: 'github-light',
     })
+
     expect(html).toContain('color')
+
     highlighter.dispose()
   })
 
@@ -177,7 +183,9 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
       lang: 'html',
       theme: 'vitesse-light',
     })
+
     expect(html).toContain('hello')
+
     highlighter.dispose()
   })
 })

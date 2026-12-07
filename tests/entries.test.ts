@@ -44,6 +44,7 @@ describe('generated entries', () => {
 
   it('should keep every granular global unique', () => {
     const globalNames = granularEntries.map(entry => entry.globalName)
+
     expect(new Set(globalNames).size).toBe(globalNames.length)
   })
 })
