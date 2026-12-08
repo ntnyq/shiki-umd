@@ -20,6 +20,7 @@ describe('full bundle', () => {
       lang: 'ts',
       theme: 'vitesse-dark',
     })
+
     expect(html).toMatch(/^<pre/u)
     expect(html).toContain('hello')
   })
@@ -31,6 +32,7 @@ describe('web bundle', () => {
       lang: 'html',
       theme: 'nord',
     })
+
     expect(html).toMatch(/^<pre/u)
   })
 })

@@ -1,4 +1,3 @@
-// oxlint-disable import/max-dependencies -- integration tests cover every public bundle
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -56,7 +55,6 @@ function readUmd(file: string): Promise<string> {
 async function loadUmd<T>(file: string): Promise<T> {
   const code = await readUmd(file)
   const mod = { exports: {} }
-  // eslint-disable-next-line no-new-func
   new Function('module', 'exports', code)(mod, mod.exports)
   return mod.exports as T
 }
@@ -64,12 +62,10 @@ async function loadUmd<T>(file: string): Promise<T> {
 async function loadUmdGlobal<T>(file: string, globalName: string): Promise<T> {
   const code = await readUmd(file)
   const globals: Record<string, unknown> = {}
-  // eslint-disable-next-line no-new-func
   new Function('globalThis', code)(globals)
   return globals[globalName] as T
 }
 
-// oxlint-disable-next-line node/no-sync -- `describe.skipIf` needs a sync check
 describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
   it.each(moduleEntries)(
     '$name.umd.js should register $globalName',
@@ -78,6 +74,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         `${entry.name}.umd.js`,
         entry.globalName,
       )
+
       expect(value).toBeDefined()
     },
   )
@@ -93,6 +90,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         readUmd(`${entry.name}.d.ts`),
         readUmd(`${entry.name}.umd.d.ts`),
       ])
+
       expect(value).toBeInstanceOf(Array)
       expect(value.some(language => language.name === entry.id)).toBe(true)
       expect(esmTypes).toContain('LanguageRegistration[]')
@@ -111,6 +109,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         readUmd(`${entry.name}.d.ts`),
         readUmd(`${entry.name}.umd.d.ts`),
       ])
+
       expect(value).toMatchObject({ name: entry.id })
       expect(esmTypes).toContain('ThemeRegistration')
       expect(umdTypes).toContain(`const ${entry.globalName}:`)
@@ -125,6 +124,7 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
         lang: 'js',
         theme: 'github-light',
       })
+
       expect(html).toMatch(/^<pre/u)
     },
   )
@@ -157,7 +157,9 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
       lang: 'css',
       theme: 'github-light',
     })
+
     expect(html).toContain('color')
+
     highlighter.dispose()
   })
 
@@ -177,7 +179,9 @@ describe.skipIf(!existsSync(distDir))('generated UMD modules', () => {
       lang: 'html',
       theme: 'vitesse-light',
     })
+
     expect(html).toContain('hello')
+
     highlighter.dispose()
   })
 })
