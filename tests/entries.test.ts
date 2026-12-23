@@ -1,3 +1,5 @@
+import { bundledLanguagesInfo } from 'shiki/langs'
+import { bundledThemesInfo } from 'shiki/themes'
 import { describe, expect, it } from 'vitest'
 import {
   granularEntries,
@@ -7,14 +9,29 @@ import {
   toGlobalIdentifier,
   umdEntries,
 } from '../build/entries'
+import pkg from '../package.json' with { type: 'json' }
 
 describe('generated entries', () => {
+  it('should include every public module', () => {
+    const modules = Object.values(pkg.exports)
+      .filter(entry => typeof entry === 'object')
+      .map(entry => entry.default)
+      .filter(path => !path.includes('*'))
+
+    expect(
+      moduleEntries.map(entry => `./dist/${entry.name}.js`).toSorted(),
+    ).toEqual(modules.toSorted())
+  })
+
   it('should include every canonical language and theme', () => {
-    expect(moduleEntries).toHaveLength(7)
-    expect(languageEntries).toHaveLength(242)
-    expect(themeEntries).toHaveLength(65)
-    expect(granularEntries).toHaveLength(307)
-    expect(umdEntries).toHaveLength(314)
+    expect(languageEntries.map(entry => entry.id)).toEqual(
+      bundledLanguagesInfo.map(language => language.id),
+    )
+    expect(themeEntries.map(entry => entry.id)).toEqual(
+      bundledThemesInfo.map(theme => theme.id),
+    )
+    expect(granularEntries).toEqual([...languageEntries, ...themeEntries])
+    expect(umdEntries).toEqual([...moduleEntries, ...granularEntries])
   })
 
   it('should generate stable global identifiers', () => {
