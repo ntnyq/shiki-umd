@@ -97,7 +97,7 @@
     "nano-staged": "^1.0.2",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "shiki": "4.8.2",
+    "shiki": "4.8.3",
     "tsdown": "^0.23.11",
     "typescript": "^7.1.2",
     "unrun": "^0.3.1",
